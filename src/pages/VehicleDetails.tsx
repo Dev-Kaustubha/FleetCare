@@ -53,22 +53,24 @@ export default function VehicleDetails() {
       <Link to="/vehicles" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand"><ArrowLeft size={15} /> {t('backToVehicles')}</Link>
 
       <div className="card mb-5">
-        <h1 className="text-2xl font-bold text-navy">{v.registration_number}</h1>
+        <h1 className="mono text-[22px] leading-[30px] text-navy md:text-[28px] md:leading-9">{v.registration_number}</h1>
         <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <Info k={t('manufacturer')} v={v.manufacturer || '—'} />
           <Info k={t('model')} v={v.model || '—'} />
-          <Info k={t('chassisNo')} v={v.chassis_number || '—'} />
-          <Info k={t('odometer')} v={v.current_odometer_km.toLocaleString('en-IN')} />
+          <Info k={t('chassisNo')} v={v.chassis_number || '—'} mono />
+          <Info k={t('odometer')} v={`${v.current_odometer_km.toLocaleString('en-IN')} KM`} mono />
         </dl>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-3">
+      <div className="mb-5 flex border-b border-line" role="tablist">
         {tabs.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
             onClick={() => setSp({ tab: key }, { replace: true })}
-            className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-base font-semibold transition ${
-              tab === key ? 'border-brand bg-brand text-white shadow-sm' : 'border-line bg-white text-ink hover:bg-surface'
+            role="tab"
+            aria-selected={tab === key}
+            className={`-mb-px flex flex-1 items-center justify-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors duration-[120ms] sm:flex-none sm:justify-start ${
+              tab === key ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-ink'
             }`}
           >
             <Icon size={18} /> {label}
@@ -85,11 +87,11 @@ export default function VehicleDetails() {
   )
 }
 
-function Info({ k, v }: { k: string; v: string }) {
+function Info({ k, v, mono = false }: { k: string; v: string; mono?: boolean }) {
   return (
     <div>
-      <dt className="text-muted">{k}</dt>
-      <dd className="font-medium text-ink">{v}</dd>
+      <dt className="text-xs font-semibold text-muted">{k}</dt>
+      <dd className={`mt-0.5 break-words ${mono ? 'mono text-[13px]' : 'font-medium'} text-ink`}>{v}</dd>
     </div>
   )
 }

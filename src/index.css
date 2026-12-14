@@ -1,34 +1,72 @@
 @import "tailwindcss";
 
+/* FleetCare design system (from Stitch): navy + blue, white cards on a cool canvas,
+   1px borders, 8px controls / 12px cards / full pills, 4-8px spacing rhythm. */
 @theme {
   --color-navy: #102D52;
   --color-brand: #2563EB;
+  --color-brand-dark: #1D4FD8;
   --color-surface: #F5F8FC;
   --color-ink: #172B4D;
-  --color-muted: #64748B;
+  --color-muted: #637289;
   --color-line: #E2E8F0;
-  --color-ok: #16A34A;
-  --color-warn: #F59E0B;
+  --color-blue-tint: #EEF0FF;
+  --color-blue-ink: #003EA8;
+  --color-chip: #ECF1FF;
+  --color-neutral-30: #38485D;
+  --color-neutral-80: #B7C8E1;
+
+  --color-ok: #12833C;
+  --color-ok-soft: #C5FFC8;
+  --color-ok-ink: #005320;
+  --color-warn: #9F6607;
+  --color-warn-soft: #FFEEDE;
+  --color-warn-ink: #653E00;
   --color-bad: #DC2626;
+  --color-bad-soft: #FFEDEA;
+  --color-bad-ink: #93000B;
+
   --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 1px 3px rgba(16, 45, 82, 0.06);
+  --shadow-lift: 0 2px 8px rgba(16, 45, 82, 0.1);
+  --shadow-modal: 0 8px 24px rgba(16, 45, 82, 0.16);
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Page headline: 22px on phones, 28px on desktop (headline-lg). */
+.h-page { @apply text-[22px] font-semibold leading-[30px] tracking-[-0.2px] text-navy md:text-[28px] md:leading-9 md:tracking-[-0.25px]; }
+/* Registration, chassis, document and odometer numbers. */
+.mono { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.2px; }
+
 .input {
-  @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition-colors duration-[120ms] placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20;
 }
 .btn {
-  @apply inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-[120ms] hover:bg-brand-dark disabled:opacity-60;
 }
 .btn-ghost {
-  @apply inline-flex items-center justify-center rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-[120ms] hover:bg-chip disabled:opacity-60;
 }
 .card {
-  @apply rounded-2xl border border-line bg-white p-5 shadow-sm;
+  @apply rounded-xl border border-line bg-white p-5 shadow-card;
+}
+
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+@keyframes surface-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.surface-enter { animation: surface-enter 220ms cubic-bezier(0.2, 0, 0, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

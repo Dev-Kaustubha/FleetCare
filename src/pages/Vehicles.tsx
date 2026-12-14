@@ -46,7 +46,7 @@ export default function Vehicles() {
   return (
     <div className="mx-auto max-w-6xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-navy">{t('vehicles')}</h1>
+        <h1 className="h-page">{t('vehicles')}</h1>
         <button className="btn gap-2" onClick={() => setOpen(true)}><Plus size={16} /> {t('addVehicle')}</button>
       </div>
 
@@ -60,7 +60,7 @@ export default function Vehicles() {
       ) : rows.length === 0 ? (
         <div className="card flex flex-col items-center gap-3 py-14 text-center">
           <Truck size={36} className="text-muted" />
-          <h2 className="text-lg font-semibold text-navy">{t('noVehicles')}</h2>
+          <h2 className="text-xl font-semibold leading-7 text-navy">{t('noVehicles')}</h2>
           <p className="max-w-sm text-sm text-muted">{t('noVehiclesHint')}</p>
           <button className="btn gap-2" onClick={() => setOpen(true)}><Plus size={16} /> {t('addVehicle')}</button>
         </div>
@@ -69,22 +69,22 @@ export default function Vehicles() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown?.map((v) => (
-            <Link key={v.id} to={`/vehicles/${v.id}`} className="card block transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link key={v.id} to={`/vehicles/${v.id}`} className="card block transition-shadow duration-[120ms] hover:border-brand/40 hover:shadow-lift">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-blue-50 p-2 text-brand"><Truck size={20} /></div>
+                  <div className="rounded-lg bg-blue-tint p-2 text-brand"><Truck size={20} /></div>
                   <div>
-                    <div className="font-semibold text-navy">{v.registration_number}</div>
+                    <div className="mono text-base text-navy">{v.registration_number}</div>
                     <div className="text-sm text-muted">{[v.manufacturer, v.model].filter(Boolean).join(' ') || '—'}</div>
                   </div>
                 </div>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${v.status === 'active' ? 'bg-green-50 text-ok' : 'bg-slate-100 text-muted'}`}>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${v.status === 'active' ? 'bg-ok-soft text-ok-ink' : 'bg-chip text-muted'}`}>
                   {v.status === 'active' ? t('active') : t('inactive')}
                 </span>
               </div>
               <dl className="mt-4 space-y-1 text-sm">
-                <div className="flex justify-between gap-3"><dt className="text-muted">{t('chassisNo')}</dt><dd className="truncate font-medium">{v.chassis_number || '—'}</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-muted">{t('odometer')}</dt><dd className="font-medium">{v.current_odometer_km.toLocaleString('en-IN')}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-muted">{t('chassisNo')}</dt><dd className="mono truncate text-[13px]">{v.chassis_number || '—'}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-muted">{t('odometer')}</dt><dd className="mono text-[13px]">{v.current_odometer_km.toLocaleString('en-IN')} KM</dd></div>
               </dl>
             </Link>
           ))}
@@ -129,7 +129,7 @@ function AddVehicleModal({ onClose, onSaved }: { onClose: () => void; onSaved: (
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-white p-6 shadow-modal sm:rounded-xl"
       >
         <h2 className="mb-4 text-lg font-semibold text-navy">{t('addVehicle')}</h2>
         {error && <Notice kind="error">{error}</Notice>}

@@ -300,7 +300,7 @@ function HistoryModal({ doc, onClose, onView }: { doc: DocRow; onClose: () => vo
             <li key={r.id ?? i} className="rounded-lg border border-line p-3 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-medium">{r.document_number || '—'}</span>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${r.is_active ? 'bg-green-50 text-ok' : 'bg-slate-100 text-muted'}`}>
+                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${r.is_active ? 'bg-ok-soft text-ok-ink' : 'bg-chip text-muted'}`}>
                   {r.is_active ? t('currentRecord') : t('previousRecord')}
                 </span>
               </div>

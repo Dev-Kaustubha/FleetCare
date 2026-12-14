@@ -39,7 +39,7 @@ export default function Documents() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <h1 className="mb-5 text-2xl font-bold text-navy">{t('documents')}</h1>
+      <h1 className="mb-5 h-page">{t('documents')}</h1>
       {docs === null ? (
         <p className="text-sm text-muted">{t('loading')}</p>
       ) : docs.length === 0 ? (
@@ -49,10 +49,10 @@ export default function Documents() {
           <StatusFilter value={filter} onChange={setFilter} counts={counts} />
           <div className="grid gap-3">
             {shown.map((d) => (
-              <Link key={d.id} to={`/vehicles/${d.vehicle_id}?tab=documents`} className="card flex flex-wrap items-center justify-between gap-3 transition hover:shadow-md">
+              <Link key={d.id} to={`/vehicles/${d.vehicle_id}?tab=documents`} className="card flex flex-wrap items-center justify-between gap-3 transition hover:shadow-lift">
                 <div>
                   <div className="font-semibold text-navy">{veh.get(d.vehicle_id) ?? '—'} · {(d.category_id && cats.get(d.category_id)) || d.name}</div>
-                  <div className="text-sm text-muted">{d.document_number || '—'}</div>
+                  <div className="mono text-[13px] text-muted">{d.document_number || '—'}</div>
                 </div>
                 <div className="text-right text-sm">
                   <div className="mb-1"><StatusBadge status={d.status} /></div>

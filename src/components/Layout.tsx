@@ -37,50 +37,55 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen md:pl-64">
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col bg-navy p-4 md:flex">
-        <div className="px-2 py-3"><Logo light /></div>
-        <nav className="mt-6 flex flex-1 flex-col gap-1">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-line bg-navy p-6 md:flex">
+        <Logo light />
+        <nav aria-label="Main" className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto">
           {items.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                  isActive ? 'bg-brand text-white' : 'text-white/75 hover:bg-white/10 hover:text-white'
+                `flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-[120ms] ${
+                  isActive ? 'bg-brand text-white' : 'text-neutral-80 hover:bg-neutral-30 hover:text-white'
                 }`
               }
             >
-              <Icon size={18} /> {t(label)}
+              <Icon size={20} /> {t(label)}
             </NavLink>
           ))}
         </nav>
-        <button onClick={signOut} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white">
+        <button onClick={signOut} className="mt-4 flex items-center gap-2 border-t border-neutral-30 px-4 pt-4 text-sm font-semibold text-neutral-80 transition-colors duration-[120ms] hover:text-white">
           <LogOut size={18} /> {t('signOut')}
         </button>
       </aside>
 
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white/90 px-4 py-3 backdrop-blur md:px-8">
+      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-line bg-white px-4 md:h-16 md:px-6">
         <div className="md:hidden"><Logo /></div>
-        <div className="hidden text-sm text-muted md:block">{profile?.full_name}</div>
+        <div className="hidden items-center gap-3 md:flex">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-tint text-xs font-semibold text-blue-ink" aria-hidden>
+            {(profile?.full_name ?? '?').trim().charAt(0).toUpperCase()}
+          </span>
+          <span className="text-sm font-semibold text-ink">{profile?.full_name}</span>
+        </div>
         <div className="flex items-center gap-3">
           <LanguageSwitch onChange={saveLang} />
           <button onClick={signOut} className="text-muted hover:text-ink md:hidden" aria-label={t('signOut')}><LogOut size={18} /></button>
         </div>
       </header>
 
-      <main className="px-4 pb-28 pt-6 md:px-8 md:pb-10">
+      <main className="px-4 pb-24 pt-6 md:px-6 md:pb-10">
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 grid h-16 grid-cols-5 border-t border-line bg-white box-content pb-[env(safe-area-inset-bottom)] md:hidden">
         {mobileItems.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={label}
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${isActive ? 'text-brand' : 'text-muted'}`
+              `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${isActive ? 'text-brand' : 'text-muted'}`
             }
           >
             <Icon size={20} /> {t(label)}

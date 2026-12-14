@@ -13,7 +13,7 @@ export default function AuthShell({ title, children }: { title: string; children
         <p className="max-w-sm text-sm text-muted">{t('tagline')}</p>
       </div>
       <div className="card w-full max-w-md p-6 sm:p-8">
-        <h1 className="mb-5 text-xl font-semibold text-navy">{title}</h1>
+        <h1 className="mb-5 text-xl font-semibold leading-7 text-navy">{title}</h1>
         {children}
       </div>
     </div>
@@ -30,6 +30,6 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 export function Notice({ kind, children }: { kind: 'error' | 'ok'; children: ReactNode }) {
-  const cls = kind === 'error' ? 'border-red-200 bg-red-50 text-bad' : 'border-green-200 bg-green-50 text-ok'
+  const cls = kind === 'error' ? 'border-bad/30 bg-bad-soft text-bad-ink' : 'border-ok/30 bg-ok-soft text-ok-ink'
   return <p className={`mb-4 rounded-lg border px-3 py-2 text-sm ${cls}`}>{children}</p>
 }

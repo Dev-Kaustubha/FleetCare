@@ -69,7 +69,7 @@ export default function MaintenanceTab({
                     <div key={a.id} className="card">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2 font-semibold text-navy"><Wrench size={16} className="text-muted" /> {a.name}</div>
-                        {r ? <MaintBadge status={r.status} /> : <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-muted">{t('maintNoRecord')}</span>}
+                        {r ? <MaintBadge status={r.status} /> : <span className="rounded-full bg-chip px-2.5 py-0.5 text-xs font-semibold text-muted">{t('maintNoRecord')}</span>}
                       </div>
                       {r && (
                         <dl className="mt-3 space-y-1 text-sm">

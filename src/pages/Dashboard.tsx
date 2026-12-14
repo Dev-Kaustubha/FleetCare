@@ -40,23 +40,23 @@ export default function Dashboard() {
   const first = profile?.full_name?.split(' ')[0]
 
   const cards: { label: TKey; value: number | undefined; icon: typeof Truck; tone: string; to: string }[] = [
-    { label: 'totalVehicles', value: c?.vehicles, icon: Truck, tone: 'text-brand bg-blue-50', to: '/vehicles' },
-    { label: 'totalDocuments', value: c?.docs, icon: FileText, tone: 'text-brand bg-blue-50', to: '/documents' },
-    { label: 'docsExpiringSoon', value: c?.docsSoon, icon: Clock, tone: 'text-warn bg-amber-50', to: '/documents' },
-    { label: 'docsExpired', value: c?.docsExpired, icon: AlertTriangle, tone: 'text-bad bg-red-50', to: '/documents' },
-    { label: 'maintDueSoon', value: c?.maintSoon, icon: Wrench, tone: 'text-warn bg-amber-50', to: '/maintenance' },
-    { label: 'maintOverdue', value: c?.maintOverdue, icon: Gauge, tone: 'text-bad bg-red-50', to: '/maintenance' },
+    { label: 'totalVehicles', value: c?.vehicles, icon: Truck, tone: 'text-blue-ink bg-blue-tint', to: '/vehicles' },
+    { label: 'totalDocuments', value: c?.docs, icon: FileText, tone: 'text-blue-ink bg-blue-tint', to: '/documents' },
+    { label: 'docsExpiringSoon', value: c?.docsSoon, icon: Clock, tone: 'text-warn-ink bg-warn-soft', to: '/documents' },
+    { label: 'docsExpired', value: c?.docsExpired, icon: AlertTriangle, tone: 'text-bad-ink bg-bad-soft', to: '/documents' },
+    { label: 'maintDueSoon', value: c?.maintSoon, icon: Wrench, tone: 'text-warn-ink bg-warn-soft', to: '/maintenance' },
+    { label: 'maintOverdue', value: c?.maintOverdue, icon: Gauge, tone: 'text-bad-ink bg-bad-soft', to: '/maintenance' },
   ]
 
   return (
     <div className="mx-auto max-w-6xl">
-      <h1 className="text-2xl font-bold text-navy">{t(greeting)}{first ? `, ${first}` : ''}</h1>
+      <h1 className="h-page">{t(greeting)}{first ? `, ${first}` : ''}</h1>
       <p className="mb-6 text-sm text-muted">{t('welcomeBack')}</p>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {cards.map(({ label, value, icon: Icon, tone, to }) => (
-          <Link key={label} to={to} className="card transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link key={label} to={to} className="card transition-shadow duration-[120ms] hover:border-brand/40 hover:shadow-lift">
             <div className={`mb-3 inline-flex rounded-lg p-2 ${tone}`}><Icon size={20} /></div>
-            <div className="text-3xl font-bold text-navy">{value ?? '–'}</div>
+            <div className="text-4xl font-bold leading-[44px] tracking-[-0.5px] text-navy max-md:text-[26px] max-md:leading-[34px]">{value ?? '–'}</div>
             <div className="mt-1 text-sm text-muted">{t(label)}</div>
           </Link>
         ))}

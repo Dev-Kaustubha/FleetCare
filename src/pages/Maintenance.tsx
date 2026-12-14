@@ -50,7 +50,7 @@ export default function Maintenance() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <h1 className="mb-5 text-2xl font-bold text-navy">{t('maintenance')}</h1>
+      <h1 className="mb-5 h-page">{t('maintenance')}</h1>
       {rows === null ? (
         <p className="text-sm text-muted">{t('loading')}</p>
       ) : rows.length === 0 ? (
@@ -72,7 +72,7 @@ export default function Maintenance() {
           </div>
           <div className="grid gap-3">
             {shown.map((r) => (
-              <Link key={`${r.vehicle_id}-${r.activity_id}`} to={`/vehicles/${r.vehicle_id}?tab=maintenance`} className="card flex flex-wrap items-center justify-between gap-3 transition hover:shadow-md">
+              <Link key={`${r.vehicle_id}-${r.activity_id}`} to={`/vehicles/${r.vehicle_id}?tab=maintenance`} className="card flex flex-wrap items-center justify-between gap-3 transition hover:shadow-lift">
                 <div>
                   <div className="font-semibold text-navy">{veh.get(r.vehicle_id) ?? '—'} · {acts.get(r.activity_id) ?? '—'}</div>
                   <div className="text-sm text-muted">{t('lastDone')}: {fmtDate(r.performed_on)}</div>

@@ -2,15 +2,20 @@ import { useI18n, type TKey } from '../i18n'
 import type { DocRow, DocStatus } from '../lib/docs'
 
 const styles: Record<DocStatus, { cls: string; label: TKey }> = {
-  valid: { cls: 'bg-green-50 text-ok', label: 'statusValid' },
-  expiring_soon: { cls: 'bg-amber-50 text-warn', label: 'statusExpiring' },
-  expired: { cls: 'bg-red-50 text-bad', label: 'statusExpired' },
+  valid: { cls: 'bg-ok-soft text-ok-ink', label: 'statusValid' },
+  expiring_soon: { cls: 'bg-warn-soft text-warn-ink', label: 'statusExpiring' },
+  expired: { cls: 'bg-bad-soft text-bad-ink', label: 'statusExpired' },
 }
 
 export function StatusBadge({ status }: { status: DocStatus }) {
   const { t } = useI18n()
   const s = styles[status]
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.cls}`}>{t(s.label)}</span>
+  return (
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.cls}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+      {t(s.label)}
+    </span>
+  )
 }
 
 export function DaysText({ doc }: { doc: DocRow }) {
@@ -37,7 +42,7 @@ export function StatusFilter({
           key={o.v}
           onClick={() => onChange(o.v)}
           className={`rounded-full border px-3 py-1.5 text-sm font-medium transition ${
-            value === o.v ? 'border-brand bg-brand text-white' : 'border-line bg-white text-ink hover:bg-surface'
+            value === o.v ? 'border-brand bg-brand text-white' : 'border-line bg-white text-ink hover:bg-chip'
           }`}
         >
           {t(o.label)} ({counts[o.v]})
