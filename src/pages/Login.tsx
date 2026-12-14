@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useI18n } from '../i18n'
 import AuthShell, { Field, Notice } from '../components/AuthShell'
+import PasswordInput from '../components/PasswordInput'
 
 export default function Login() {
   const { t } = useI18n()
@@ -51,9 +52,7 @@ export default function Login() {
           <input className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </Field>
         <Field label={t('password')}>
-          <input
-            className="input"
-            type="password"
+          <PasswordInput
             autoComplete={mode === 'in' ? 'current-password' : 'new-password'}
             minLength={8}
             value={password}

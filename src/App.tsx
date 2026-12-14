@@ -16,14 +16,15 @@ import Maintenance from './pages/Maintenance'
 import ComingSoon from './pages/ComingSoon'
 
 function Protected() {
-  const { session, profile, loading, signOut } = useAuth()
+  const { session, profile, profileError, loading, signOut } = useAuth()
   const { t } = useI18n()
   if (loading) return <Splash />
   if (!session) return <Navigate to="/login" replace />
   if (!profile)
     return (
       <div className="mx-auto mt-24 max-w-sm text-center text-sm">
-        <p className="mb-4 text-bad">{t('profileMissing')}</p>
+        <p className="mb-3 text-bad">{t('profileMissing')}</p>
+        {profileError && <p className="mono mb-4 break-words rounded-lg bg-bad-soft px-3 py-2 text-left text-xs text-bad-ink">{profileError}</p>}
         <button className="btn" onClick={signOut}>{t('signOut')}</button>
       </div>
     )

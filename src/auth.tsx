@@ -13,6 +13,7 @@ export type Profile = {
 type Ctx = {
   session: Session | null
   profile: Profile | null
+  profileError: string
   loading: boolean
   refreshProfile: () => Promise<void>
   signOut: () => Promise<void>
@@ -23,15 +24,18 @@ const AuthContext = createContext<Ctx | null>(null)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
+  const [profileError, setProfileError] = useState('')
   const [loading, setLoading] = useState(true)
   const loadedFor = useRef<string | null>(null)
 
   const loadProfile = useCallback(async (uid: string) => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('profiles')
       .select('id, org_id, full_name, role, language')
       .eq('id', uid)
       .maybeSingle()
+    if (error) console.error('profile load failed', error)
+    setProfileError(error ? error.message : data ? '' : 'No profile row found for this user id: ' + uid)
     setProfile((data as Profile | null) ?? null)
     loadedFor.current = uid
   }, [])
@@ -70,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ session, profile, loading, refreshProfile, signOut }}>
+    <AuthContext.Provider value={{ session, profile, profileError, loading, refreshProfile, signOut }}>
       {children}
     </AuthContext.Provider>
   )

@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth'
 import { useI18n } from '../i18n'
 import AuthShell, { Field, Notice } from '../components/AuthShell'
+import PasswordInput from '../components/PasswordInput'
 
 export default function ResetPassword() {
   const { t } = useI18n()
@@ -32,7 +33,7 @@ export default function ResetPassword() {
           {error && <Notice kind="error">{error}</Notice>}
           {done && <Notice kind="ok">{t('passwordUpdated')}</Notice>}
           <Field label={t('newPassword')}>
-            <input className="input" type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <PasswordInput autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
           </Field>
           <button className="btn w-full" disabled={busy || done}>{t('savePassword')}</button>
         </form>
