@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #102D52;
+  --color-brand: #2563EB;
+  --color-surface: #F5F8FC;
+  --color-ink: #172B4D;
+  --color-muted: #64748B;
+  --color-line: #E2E8F0;
+  --color-ok: #16A34A;
+  --color-warn: #F59E0B;
+  --color-bad: #DC2626;
+  --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+}
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface;
+}
+.card {
+  @apply rounded-2xl border border-line bg-white p-5 shadow-sm;
+}
