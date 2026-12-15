@@ -1,7 +1,9 @@
 type Cell = string | number | null | undefined
 
 function esc(c: Cell): string {
-  const s = c === null || c === undefined ? '' : String(c)
+  let s = c === null || c === undefined ? '' : String(c)
+  // Text that starts with = + - @ would run as a formula in Excel, so it is marked as plain text.
+  if (typeof c === 'string' && c !== '-' && /^[=+\-@\t\r]/.test(c)) s = "'" + s
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
