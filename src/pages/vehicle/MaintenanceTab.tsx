@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Bell, Eye, History, Plus, Wrench } from 'lucide-react'
+import { Bell, Eye, History, Plus, Trash2, Wrench } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../auth'
 import { useI18n, type TKey } from '../../i18n'
 import { Field, Notice } from '../../components/AuthShell'
 import Modal from '../../components/Modal'
+import ConfirmDelete from '../../components/ConfirmDelete'
+import { deleteMaintenanceRecord } from '../../lib/remove'
 import { MaintBadge, MaintRemaining } from '../../components/MaintBadge'
 import { MAX_FILE_MB, openFleetFile, uploadFleetFile } from '../../lib/files'
 import { fmtDate } from '../../lib/docs'
@@ -96,7 +98,7 @@ export default function MaintenanceTab({
         <RecordModal vehicleId={vehicleId} acts={acts} odometer={odometer} activityId={modal.activityId} onClose={() => setModal(null)} onSaved={saved} />
       )}
       {modal?.kind === 'history' && (
-        <HistoryModal vehicleId={vehicleId} activity={modal.activity} onClose={() => setModal(null)} onFail={() => setMsg(t('fileNotOpened'))} />
+        <HistoryModal vehicleId={vehicleId} activity={modal.activity} onClose={() => setModal(null)} onFail={() => setMsg(t('fileNotOpened'))} onChanged={load} />
       )}
       {modal?.kind === 'rule' && <RuleModal vehicleId={vehicleId} activity={modal.activity} onClose={() => setModal(null)} />}
     </div>
@@ -213,10 +215,11 @@ function RecordModal({
 }
 
 function HistoryModal({
-  vehicleId, activity, onClose, onFail,
-}: { vehicleId: string; activity: Activity; onClose: () => void; onFail: () => void }) {
+  vehicleId, activity, onClose, onFail, onChanged,
+}: { vehicleId: string; activity: Activity; onClose: () => void; onFail: () => void; onChanged: () => void }) {
   const { t } = useI18n()
   const [rows, setRows] = useState<MaintRecord[] | null>(null)
+  const [del, setDel] = useState<MaintRecord | null>(null)
 
   useEffect(() => {
     supabase
@@ -232,7 +235,16 @@ function HistoryModal({
     if (!(await openFleetFile(path))) onFail()
   }
 
+  function deleted() {
+    const left = (rows ?? []).filter((x) => x.id !== del?.id)
+    setRows(left)
+    setDel(null)
+    onChanged()
+    if (left.length === 0) onClose()
+  }
+
   return (
+    <>
     <Modal title={`${t('maintHistory')}: ${activity.name}`} onClose={onClose}>
       {rows === null ? (
         <p className="text-sm text-muted">{t('loading')}</p>
@@ -255,15 +267,22 @@ function HistoryModal({
                 </div>
               )}
               {r.notes && <div className="mt-1">{r.notes}</div>}
-              {r.receipt_path && (
-                <button className="mt-2 inline-flex items-center gap-1.5 font-medium text-brand" onClick={() => view(r.receipt_path!)}><Eye size={14} /> {t('receipt')}</button>
-              )}
+              <div className="mt-2 flex items-center justify-between gap-3">
+                {r.receipt_path ? (
+                  <button className="inline-flex items-center gap-1.5 font-medium text-brand" onClick={() => view(r.receipt_path!)}><Eye size={14} /> {t('receipt')}</button>
+                ) : <span />}
+                <button className="inline-flex items-center gap-1.5 font-medium text-bad" onClick={() => setDel(r)}><Trash2 size={14} /> {t('delete')}</button>
+              </div>
             </li>
           ))}
         </ul>
       )}
       <div className="mt-5 flex justify-end"><button className="btn-ghost" onClick={onClose}>{t('close')}</button></div>
     </Modal>
+    {del && (
+      <ConfirmDelete title={t('deleteMaintTitle')} body={t('deleteMaintBody')} name={`${activity.name} · ${fmtDate(del.performed_on)}`} onConfirm={() => deleteMaintenanceRecord(del.id)} onClose={() => setDel(null)} onDone={deleted} />
+    )}
+    </>
   )
 }
 

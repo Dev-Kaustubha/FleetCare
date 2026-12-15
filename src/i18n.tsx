@@ -210,6 +210,8 @@ const en = {
   deleteVehBody: 'This permanently deletes the vehicle with all its documents, maintenance records, reminders and uploaded files. This cannot be undone.',
   deleting: 'Deleting…',
   deleteFailed: 'Could not delete. You may not have permission, or something is still linked to it.',
+  deleteMaintTitle: 'Delete this maintenance entry?',
+  deleteMaintBody: 'This permanently deletes this entry and its receipt. The vehicle odometer does not change. This cannot be undone.',
 }
 
 const hi: Record<keyof typeof en, string> = {
@@ -422,6 +424,8 @@ const hi: Record<keyof typeof en, string> = {
   deleteVehBody: 'यह गाड़ी, उसके सभी दस्तावेज़, रखरखाव रिकॉर्ड, रिमाइंडर और अपलोड की गई फ़ाइलें हमेशा के लिए हट जाएँगी। इसे वापस नहीं किया जा सकता।',
   deleting: 'हटा रहे हैं…',
   deleteFailed: 'हटाया नहीं जा सका। हो सकता है आपको अनुमति न हो, या इससे कुछ जुड़ा हो।',
+  deleteMaintTitle: 'यह रखरखाव एंट्री हटाएँ?',
+  deleteMaintBody: 'यह एंट्री और उसकी रसीद हमेशा के लिए हट जाएगी। गाड़ी का ओडोमीटर नहीं बदलेगा। इसे वापस नहीं किया जा सकता।',
 }
 
 export type Lang = 'en' | 'hi'

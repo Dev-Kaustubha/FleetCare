@@ -70,3 +70,13 @@ export async function deleteVehicle(vehicleId: string): Promise<boolean> {
   await removeFiles(files)
   return true
 }
+
+// Deletes one maintenance entry and its receipt. The vehicle odometer is left as it is.
+export async function deleteMaintenanceRecord(recordId: string): Promise<boolean> {
+  const row = await supabase.from('maintenance_records').select('receipt_path').eq('id', recordId).maybeSingle()
+  if (row.error) return false
+  const r = await supabase.from('maintenance_records').delete().eq('id', recordId).select('id')
+  if (r.error || !r.data || r.data.length === 0) return false
+  await removeFiles([(row.data as { receipt_path: string | null } | null)?.receipt_path])
+  return true
+}
