@@ -1,8 +1,8 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Truck, FileText, Wrench, Bell, BarChart3, Users, Settings, LogOut, MoreHorizontal,
 } from 'lucide-react'
-import type { ComponentType } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import Logo from './Logo'
 import LanguageSwitch from './LanguageSwitch'
 import { useAuth } from '../auth'
@@ -21,14 +21,16 @@ const items: Item[] = [
   { to: '/family', label: 'familyMembers', icon: Users },
   { to: '/settings', label: 'settings', icon: Settings },
 ]
-const mobileItems: Item[] = [
-  items[0], items[1], items[2], items[3],
-  { to: '/settings', label: 'more', icon: MoreHorizontal },
-]
+const mobileItems: Item[] = [items[0], items[1], items[2], items[3]]
+const moreItems: Item[] = [items[4], items[5], items[6], items[7]]
 
 export default function Layout() {
   const { t } = useI18n()
   const { profile, signOut } = useAuth()
+  const [moreOpen, setMoreOpen] = useState(false)
+  const { pathname } = useLocation()
+  useEffect(() => setMoreOpen(false), [pathname])
+  const moreActive = moreItems.some((i) => pathname.startsWith(i.to))
 
   // Keep the saved language of this person in sync with the switcher.
   async function saveLang(l: Lang) {
@@ -91,7 +93,36 @@ export default function Layout() {
             <Icon size={20} /> {t(label)}
           </NavLink>
         ))}
+        <button
+          type="button"
+          onClick={() => setMoreOpen((o) => !o)}
+          aria-expanded={moreOpen}
+          className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${moreActive || moreOpen ? 'text-brand' : 'text-muted'}`}
+        >
+          <MoreHorizontal size={20} /> {t('more')}
+        </button>
       </nav>
+
+      {moreOpen && (
+        <div className="fixed inset-0 z-30 md:hidden" onClick={() => setMoreOpen(false)}>
+          <div
+            className="surface-enter absolute inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] rounded-xl border border-line bg-white p-2 shadow-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {moreItems.map(({ to, label, icon: Icon }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold ${isActive ? 'bg-blue-tint text-brand' : 'text-ink hover:bg-chip'}`
+                }
+              >
+                <Icon size={20} /> {t(label)}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

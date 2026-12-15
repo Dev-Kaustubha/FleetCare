@@ -13,7 +13,10 @@ import Vehicles from './pages/Vehicles'
 import VehicleDetails from './pages/VehicleDetails'
 import Documents from './pages/Documents'
 import Maintenance from './pages/Maintenance'
-import ComingSoon from './pages/ComingSoon'
+import Reminders from './pages/Reminders'
+import Reports from './pages/Reports'
+import Family from './pages/Family'
+import Settings from './pages/Settings'
 
 function Protected() {
   const { session, profile, profileError, loading, signOut } = useAuth()
@@ -66,10 +69,10 @@ export default function App() {
           <Route path="vehicles/:id" element={<VehicleDetails />} />
           <Route path="documents" element={<Documents />} />
           <Route path="maintenance" element={<Maintenance />} />
-          <Route path="reminders" element={<ComingSoon title="reminders" />} />
-          <Route path="reports" element={<ComingSoon title="reports" />} />
-          <Route path="family" element={<ComingSoon title="familyMembers" />} />
-          <Route path="settings" element={<ComingSoon title="settings" />} />
+          <Route path="reminders" element={<Reminders />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="family" element={<Family />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
