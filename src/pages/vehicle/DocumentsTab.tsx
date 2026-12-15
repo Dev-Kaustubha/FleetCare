@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { Bell, Eye, FileText, History, Plus, RefreshCw } from 'lucide-react'
+import { Bell, Eye, FileText, History, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../auth'
 import { useI18n } from '../../i18n'
 import { Field, Notice } from '../../components/AuthShell'
 import Modal from '../../components/Modal'
+import ConfirmDelete from '../../components/ConfirmDelete'
+import { deleteDocument } from '../../lib/remove'
 import { DaysText, StatusBadge, StatusFilter } from '../../components/StatusBadge'
 import { MAX_FILE_MB, openFleetFile, uploadFleetFile } from '../../lib/files'
 import { fmtDate, sortCategories, type Category, type DocRow, type DocStatus } from '../../lib/docs'
 
-type ModalState = null | { kind: 'add' } | { kind: 'renew' | 'history' | 'reminders'; doc: DocRow }
+type ModalState = null | { kind: 'add' } | { kind: 'renew' | 'history' | 'reminders' | 'delete'; doc: DocRow }
 
 export default function DocumentsTab({ vehicleId }: { vehicleId: string }) {
   const { t } = useI18n()
@@ -93,6 +95,7 @@ export default function DocumentsTab({ vehicleId }: { vehicleId: string }) {
                   <button className="btn-ghost gap-1.5 !px-3 !py-2" onClick={() => setModal({ kind: 'renew', doc: d })}><RefreshCw size={15} /> {t('renew')}</button>
                   <button className="btn-ghost gap-1.5 !px-3 !py-2" onClick={() => setModal({ kind: 'history', doc: d })}><History size={15} /> {t('renewalHistory')}</button>
                   <button className="btn-ghost gap-1.5 !px-3 !py-2" onClick={() => setModal({ kind: 'reminders', doc: d })}><Bell size={15} /> {t('reminders')}</button>
+                  <button className="btn-ghost gap-1.5 !px-3 !py-2 text-bad" onClick={() => setModal({ kind: 'delete', doc: d })}><Trash2 size={15} /> {t('delete')}</button>
                 </div>
               </div>
             ))}
@@ -104,6 +107,9 @@ export default function DocumentsTab({ vehicleId }: { vehicleId: string }) {
       {modal?.kind === 'renew' && <RenewModal doc={modal.doc} onClose={() => setModal(null)} onSaved={done} />}
       {modal?.kind === 'history' && <HistoryModal doc={modal.doc} onClose={() => setModal(null)} onView={view} />}
       {modal?.kind === 'reminders' && <RemindersModal doc={modal.doc} onClose={() => setModal(null)} />}
+      {modal?.kind === 'delete' && (
+        <ConfirmDelete title={t('deleteDocTitle')} body={t('deleteDocBody')} name={modal.doc.name} onConfirm={() => deleteDocument(modal.doc.id)} onClose={() => setModal(null)} onDone={done} />
+      )}
     </div>
   )
 }

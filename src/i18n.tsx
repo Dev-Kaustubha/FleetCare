@@ -203,6 +203,13 @@ const en = {
   repColCost: 'Cost (₹)',
   repColProvider: 'Mechanic',
   repColNext: 'Next due',
+  delete: 'Delete',
+  deleteDocTitle: 'Delete this document?',
+  deleteDocBody: 'This permanently deletes the document, its earlier renewals, its reminders and its uploaded files. This cannot be undone.',
+  deleteVehTitle: 'Delete this vehicle?',
+  deleteVehBody: 'This permanently deletes the vehicle with all its documents, maintenance records, reminders and uploaded files. This cannot be undone.',
+  deleting: 'Deleting…',
+  deleteFailed: 'Could not delete. You may not have permission, or something is still linked to it.',
 }
 
 const hi: Record<keyof typeof en, string> = {
@@ -408,6 +415,13 @@ const hi: Record<keyof typeof en, string> = {
   repColCost: 'खर्च (₹)',
   repColProvider: 'मैकेनिक',
   repColNext: 'अगली बार',
+  delete: 'हटाएँ',
+  deleteDocTitle: 'यह दस्तावेज़ हटाएँ?',
+  deleteDocBody: 'यह दस्तावेज़, उसके पिछले नवीनीकरण, रिमाइंडर और अपलोड की गई फ़ाइलें हमेशा के लिए हट जाएँगी। इसे वापस नहीं किया जा सकता।',
+  deleteVehTitle: 'यह गाड़ी हटाएँ?',
+  deleteVehBody: 'यह गाड़ी, उसके सभी दस्तावेज़, रखरखाव रिकॉर्ड, रिमाइंडर और अपलोड की गई फ़ाइलें हमेशा के लिए हट जाएँगी। इसे वापस नहीं किया जा सकता।',
+  deleting: 'हटा रहे हैं…',
+  deleteFailed: 'हटाया नहीं जा सका। हो सकता है आपको अनुमति न हो, या इससे कुछ जुड़ा हो।',
 }
 
 export type Lang = 'en' | 'hi'

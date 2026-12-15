@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
-  LayoutDashboard, Truck, FileText, Wrench, Bell, BarChart3, Users, Settings, LogOut, MoreHorizontal,
+  LayoutDashboard, Truck, FileText, Wrench, Bell, BarChart3, Settings, LogOut, MoreHorizontal,
 } from 'lucide-react'
 import { useEffect, useState, type ComponentType } from 'react'
 import Logo from './Logo'
@@ -18,11 +18,10 @@ const items: Item[] = [
   { to: '/maintenance', label: 'maintenance', icon: Wrench },
   { to: '/reminders', label: 'reminders', icon: Bell },
   { to: '/reports', label: 'reports', icon: BarChart3 },
-  { to: '/family', label: 'familyMembers', icon: Users },
   { to: '/settings', label: 'settings', icon: Settings },
 ]
 const mobileItems: Item[] = [items[0], items[1], items[2], items[3]]
-const moreItems: Item[] = [items[4], items[5], items[6], items[7]]
+const moreItems: Item[] = [items[4], items[5], items[6]]
 
 export default function Layout() {
   const { t } = useI18n()
@@ -30,6 +29,30 @@ export default function Layout() {
   const [moreOpen, setMoreOpen] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => setMoreOpen(false), [pathname])
+  // Two people can use one login at once. When this window is used again after a while,
+  // reload the page data so the other person's changes show up (unless a form is open).
+  const [refreshKey, setRefreshKey] = useState(0)
+  useEffect(() => {
+    let hiddenAt = 0
+    const busy = () => {
+      const a = document.activeElement
+      return !!document.querySelector('[role="dialog"]') || a instanceof HTMLInputElement || a instanceof HTMLTextAreaElement || a instanceof HTMLSelectElement
+    }
+    const back = () => {
+      if (hiddenAt && Date.now() - hiddenAt > 20000 && !busy()) setRefreshKey((k) => k + 1)
+      hiddenAt = 0
+    }
+    const onVis = () => (document.hidden ? (hiddenAt = Date.now()) : back())
+    const onBlur = () => (hiddenAt = Date.now())
+    document.addEventListener('visibilitychange', onVis)
+    window.addEventListener('blur', onBlur)
+    window.addEventListener('focus', back)
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      window.removeEventListener('blur', onBlur)
+      window.removeEventListener('focus', back)
+    }
+  }, [])
   const moreActive = moreItems.some((i) => pathname.startsWith(i.to))
 
   // Keep the saved language of this person in sync with the switcher.
@@ -77,7 +100,7 @@ export default function Layout() {
       </header>
 
       <main className="px-4 pb-24 pt-6 md:px-6 md:pb-10">
-        <Outlet />
+        <Outlet key={refreshKey} />
       </main>
 
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 grid h-16 grid-cols-5 border-t border-line bg-white box-content pb-[env(safe-area-inset-bottom)] md:hidden">

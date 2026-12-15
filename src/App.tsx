@@ -15,7 +15,6 @@ import Documents from './pages/Documents'
 import Maintenance from './pages/Maintenance'
 import Reminders from './pages/Reminders'
 import Reports from './pages/Reports'
-import Family from './pages/Family'
 import Settings from './pages/Settings'
 
 function Protected() {
@@ -71,7 +70,6 @@ export default function App() {
           <Route path="maintenance" element={<Maintenance />} />
           <Route path="reminders" element={<Reminders />} />
           <Route path="reports" element={<Reports />} />
-          <Route path="family" element={<Family />} />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Route>
